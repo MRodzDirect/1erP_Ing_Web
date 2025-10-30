@@ -1,0 +1,15 @@
+{% extends 'cuentas/base.html' %}
+{% block title %}Bienvenido{% endblock %}
+
+{% block content %}
+<div class="text-center mt-5">
+  <div class="card shadow p-5">
+    {% with u=usuario|default:request.user %}
+      <h1 class="mb-3">¡Hola, {{ u.username }}!</h1>
+    {% endwith %}
+    <p class="lead">Inicio de sesión exitoso en Django con MySQL 🚀</p>
+    <a href="{% url 'cuentas:logout' %}" class="btn btn-danger mt-3">Cerrar sesión</a>
+  </div>
+</div>
+{% endblock %}
+
